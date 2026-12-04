@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Automation Master Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly senior trainer's handwritten study notebook, bilingual (English + తెలుగు)
+   IDEA: a spiral-bound ruled notebook, with highlighter headings and coloured boxes
+   PICTURE: an animated "JS engine" stepper — code, memory and console moving line by line
+   COLOUR and TYPE: white ruled paper, blue ink, highlighter yellow/pink/green/blue; Kalam + Patrick Hand + Noto Sans Telugu
+   LAYOUT: one long page — contents, roadmap, then Topic 1 in its 18 sections, practice, revision */
+:root{color-scheme:light dark;
+--desk:light-dark(#c9a878,#0e1013);--bg:light-dark(#fdfdf8,#1b1f26);--line:light-dark(#dde6f1,#262c35);--margin:light-dark(#f2a4a4,#6b3a3f);
+--ink:light-dark(#1b3358,#e6edf7);--soft:light-dark(#4a5d7c,#a9b6c9);
+--yel:light-dark(#ffe46b,#6a5a12);--pink:light-dark(#ffd3de,#4d2632);--grn:light-dark(#cdeecd,#1f4128);--blu:light-dark(#d4e6ff,#1d3352);--pur:light-dark(#e6dbff,#352a52);
+--ok:light-dark(#1d8a3a,#5fd37f);--bad:light-dark(#c62b2b,#ff7b7b);--acc:light-dark(#2457c5,#7fb0ff);
+--codebg:light-dark(#eef4ff,#141922)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--desk);color:var(--ink);font:19px/1.6 "Patrick Hand","Noto Sans Telugu",cursive;overflow-x:clip}
+.te,[lang=te]{font-family:"Noto Sans Telugu",sans-serif;font-size:16px;line-height:1.75}
+.sheet{max-width:1180px;margin:18px auto;background:var(--bg);background-image:linear-gradient(90deg,transparent 54px,var(--margin) 54px,var(--margin) 56px,transparent 56px),repeating-linear-gradient(var(--bg) 0 29px,var(--line) 29px 30px);border-radius:6px;box-shadow:0 10px 40px #0005;position:relative;padding:22px clamp(14px,3vw,44px) 40px 74px}
+.sheet::before{content:"";position:absolute;left:12px;top:20px;bottom:20px;width:22px;background:radial-gradient(circle at 11px 11px,var(--desk) 6px,#8a8f99 7px,transparent 8.5px) 0 0/22px 34px repeat-y}
+h1,h2,h3,h4{font-family:Kalam,cursive;line-height:1.15;margin:.6em 0 .3em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);display:inline-block;background:var(--yel);padding:2px 16px;border-radius:12px 4px 14px 6px;transform:rotate(-1deg)}
+h2{font-size:clamp(26px,3.4vw,36px);border-bottom:3px dashed var(--acc);padding-bottom:4px}
+h3{font-size:24px}
+h3 .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--bg);font-size:18px;margin-right:8px;vertical-align:2px}
+h3 .hl{background:var(--blu);padding:0 10px;border-radius:8px}
+.top{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;color:var(--soft);font-size:17px;border-bottom:2px solid var(--line);padding-bottom:4px}
+.nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 0;background:var(--bg);margin:0 0 6px}
+.nav a{flex:none;color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:20px;padding:4px 14px;font-size:17px}
+.nav a:hover,.nav a:focus-visible{background:var(--yel)}
+.box{border:2.5px solid var(--acc);border-radius:14px 10px 16px 8px;padding:12px 16px;margin:12px 0;background:color-mix(in srgb,var(--bg) 80%,transparent)}
+.b-pink{border-color:#e46f8f;background:var(--pink)}.b-grn{border-color:var(--ok);background:var(--grn)}.b-pur{border-color:#8a63d2;background:var(--pur)}.b-yel{border-color:#c9a400;background:var(--yel)}.b-blu{background:var(--blu)}
+.dash{border-style:dashed}
+.tag{display:inline-block;font-family:Kalam;font-weight:700;font-size:15px;background:var(--pink);border-radius:8px;padding:0 8px;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+ul.ck{list-style:none;padding-left:4px;margin:6px 0}ul.ck li{padding-left:30px;position:relative}
+ul.ck li::before{content:"✔";position:absolute;left:4px;color:var(--ok);font-weight:700}
+ul.x li::before{content:"✘";color:var(--bad)}
+ul.ar li::before{content:"→";color:var(--bad)}
+pre{overflow-x:auto;margin:8px 0;background:var(--codebg);border:2px solid var(--acc);border-radius:10px;padding:12px 14px;font:14.5px/1.65 "JetBrains Mono",monospace}
+code{font-family:"JetBrains Mono",monospace;font-size:.82em;background:var(--codebg);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre code{background:none;padding:0;font-size:inherit}
+.k{color:light-dark(#a11ea8,#e59af0);font-weight:600}.s{color:light-dark(#1b7d2c,#8be29a)}.c{color:light-dark(#7a8699,#7f8ba0);font-style:italic}.m{color:light-dark(#c25a00,#ffb46b)}
+table{border-collapse:collapse;width:100%;font-size:17px;margin:8px 0}
+th,td{border:2px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--yel);font-family:Kalam}
+.scroll{overflow-x:auto}
+button,.btn{font:inherit;font-size:17px;min-height:44px;padding:6px 16px;border-radius:22px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--yel)}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+textarea{width:100%;min-height:110px;font:16px/1.6 "JetBrains Mono",monospace;color:var(--ink);background:repeating-linear-gradient(var(--bg) 0 25px,var(--line) 25px 26px);border:2px dashed var(--soft);border-radius:10px;padding:6px 10px;resize:vertical}
+details{border:2px dashed var(--soft);border-radius:10px;padding:8px 14px;margin:10px 0}
+summary{cursor:pointer;font-family:Kalam;font-weight:700;min-height:32px}
+.qa{border-left:4px solid var(--acc);padding:4px 0 4px 14px;margin:14px 0}
+.qa b{font-family:Kalam}
+/* TOC */
+.mod{border:2.5px solid var(--ink);border-radius:14px;padding:10px 14px;background:var(--bg)}
+.mod h4{margin:0 0 4px;font-size:21px;display:flex;justify-content:space-between;gap:8px}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:4px 0 8px}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+.mod ol{margin:0;padding-left:24px;font-size:17px}.mod li{margin:2px 0}
+.mod label{cursor:pointer;display:flex;gap:6px;align-items:baseline}
+.mod input{width:18px;height:18px;flex:none;accent-color:var(--ok)}
+.now{background:var(--yel);border-radius:6px;padding:0 6px;font-size:14px}
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;counter-reset:w}
+.wk{border:2.5px solid var(--acc);border-radius:12px;padding:8px 12px;position:relative;background:var(--bg)}
+.wk b{font-family:Kalam;display:block;color:var(--acc)}
+.wk.here{border-color:var(--bad);box-shadow:0 0 0 4px var(--pink)}
+.wk.here::after{content:"📍 You are here";position:absolute;top:-14px;right:8px;background:var(--bad);color:#fff;font-size:13px;padding:0 8px;border-radius:8px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+/* engine animation */
+.engine{border:3px solid var(--ink);border-radius:16px;padding:14px;background:var(--bg)}
+.eng{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px}
+.pane h5{margin:0 0 6px;font:700 18px Kalam}
+.cl{font:14.5px/1.5 "JetBrains Mono",monospace;padding:3px 8px;border-radius:6px;border-left:4px solid transparent;white-space:pre;overflow-x:auto;transition:background .3s}
+.cl.on{background:var(--yel);border-left-color:var(--bad)}.cl.err{background:var(--pink);border-left-color:var(--bad)}
+.cl .ln{color:var(--soft);margin-right:10px}
+.mem{width:100%;font-size:16px}.mem td{font-family:"JetBrains Mono",monospace;font-size:14px}
+.mem td.flash{animation:fl .9s}
+@keyframes fl{0%{background:var(--grn);transform:scale(1.06)}100%{background:transparent}}
+.tdz{color:var(--bad);font-weight:600}
+.con{background:#111827;color:#d7f7d7;border-radius:10px;padding:8px 10px;min-height:120px;font:14px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap}
+.con .e{color:#ff8b8b}
+.phase{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.phase span{border:2px solid var(--soft);border-radius:20px;padding:0 12px;font-size:16px}
+.phase span.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.say{border-top:2px dashed var(--line);margin-top:10px;padding-top:8px;min-height:96px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.ctrl .cnt{margin-left:auto;color:var(--soft);font-size:16px}
+/* loop */
+.loop{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lp{border:2.5px solid var(--acc);border-radius:12px;padding:10px}
+.lp.v{border-color:var(--bad)}.lp.l{border-color:var(--ok)}
+.boxes{display:flex;flex-wrap:wrap;gap:8px;min-height:62px;align-items:center;margin:6px 0}
+.vb{border:2.5px solid var(--ink);border-radius:10px;padding:2px 10px;text-align:center;font-family:"JetBrains Mono";font-size:14px;animation:pop .4s}
+.vb b{display:block;font-size:22px}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.chip{font-size:14px;background:var(--pur);border-radius:8px;padding:1px 8px;animation:pop .4s}
+/* flowcharts */
+.flow{display:flex;flex-direction:column;align-items:center;gap:0}
+.fn{border:2.5px solid var(--ink);border-radius:12px;padding:6px 16px;text-align:center;max-width:360px;width:100%;background:var(--bg);transition:background .3s,transform .3s}
+.fa{height:26px;width:3px;background:var(--ink);position:relative}.fa::after{content:"";position:absolute;bottom:-2px;left:-6px;border:7.5px solid transparent;border-top-color:var(--ink)}
+.pulse .fn{animation:glow 7.5s infinite}
+.pulse .fn:nth-of-type(1){animation-delay:0s}
+@keyframes glow{0%,14%{background:var(--yel);transform:scale(1.04)}20%,100%{background:var(--bg);transform:none}}
+.dec{display:grid;gap:10px;justify-items:center}
+.dq{border:3px solid var(--acc);border-radius:50px;padding:8px 20px;text-align:center;max-width:420px}
+.dres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.dres div{border:2.5px dashed var(--soft);border-radius:12px;padding:8px;text-align:center;transition:.4s;opacity:.45}
+.dres div.hit{opacity:1;border-style:solid;border-color:var(--ok);background:var(--grn);transform:scale(1.05)}
+.dres div.hitb{opacity:1;border-style:solid;border-color:var(--bad);background:var(--pink)}
+.tree{font:14.5px/1.7 "JetBrains Mono",monospace;white-space:pre;overflow-x:auto}
+.mk{font-size:15px;color:var(--soft)}
+.done-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:20px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.show{opacity:1}
+.foot{text-align:center;margin-top:30px}
+.cloud{display:inline-block;background:var(--yel);padding:14px 26px;border-radius:40px 30px 44px 26px;font-family:Kalam;font-size:22px;transform:rotate(-2deg)}
+.nav button{flex:none;min-height:36px;padding:2px 14px;margin-left:auto}
+.zoomable{cursor:zoom-in;transition:box-shadow .2s}
+.zoomable:hover{box-shadow:0 0 0 4px var(--yel)}
+#zov{position:fixed;inset:0;background:#000b;display:none;z-index:20;padding:16px;overflow:auto}
+#zov.open{display:grid;place-items:start center}
+.zcard{background:var(--bg);background-image:repeating-linear-gradient(var(--bg) 0 35px,var(--line) 35px 36px);color:var(--ink);max-width:920px;width:100%;margin:4vh 0;border-radius:16px;padding:20px clamp(16px,3vw,34px) 26px;font-size:23px;line-height:1.55;border:3px solid var(--ink);animation:zin .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes zin{from{transform:scale(.55);opacity:0}}
+.zcard pre{font-size:17px}.zcard .te{font-size:19px}.zcard table{font-size:20px}.zcard code{font-size:.8em}
+.zcard .zq{font-family:Kalam;font-size:clamp(24px,3.4vw,32px);background:var(--yel);padding:6px 14px;border-radius:12px;margin:6px 0 14px}
+.zcard textarea{min-height:190px;font-size:17px;background:repeating-linear-gradient(var(--bg) 0 27px,var(--line) 27px 28px)}
+.zbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.zbar .sp{margin-left:auto}
+.zans{border:3px solid var(--ok);background:var(--grn);border-radius:12px;padding:10px 16px;margin-top:12px;animation:zin .3s}
+.zcard .box,.zcard .qa{margin:0;border-width:0;background:none;padding:0}
+body{overflow:hidden}
+/* cover */
+#cover{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,light-dark(#dcc093,#232833),var(--desk));z-index:30;transition:opacity .7s,transform .9s;perspective:2200px;padding:20px}
+#cover.gone{opacity:0;transform:scale(1.18);pointer-events:none}
+.book{position:relative;width:min(400px,74vw);aspect-ratio:3/4;transform-style:preserve-3d;transition:transform 1.2s cubic-bezier(.65,.05,.3,1);cursor:pointer;border:0;padding:0;background:none;border-radius:6px}
+.book:hover{background:none}
+.book .inside{position:absolute;inset:0;border-radius:4px 12px 12px 4px;background:var(--bg);background-image:linear-gradient(90deg,transparent 36px,var(--margin) 36px,var(--margin) 38px,transparent 38px),repeating-linear-gradient(var(--bg) 0 27px,var(--line) 27px 28px);box-shadow:10px 14px 34px #0007;padding:28px 18px 18px 50px;text-align:left;color:var(--ink);font-size:17px;overflow:hidden}
+.book .inside b{font-family:Kalam;font-size:22px;display:block;margin-bottom:6px}
+.book .front{position:absolute;inset:0;transform-origin:left center;transition:transform 1.3s cubic-bezier(.65,.05,.3,1);border-radius:4px 14px 14px 4px;background:linear-gradient(135deg,#2a4f8f,#132a54);color:#fff;box-shadow:inset 20px 0 26px -14px #000a,10px 14px 34px #0008;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:30px 24px 30px 52px;backface-visibility:hidden;text-align:center}
+.book .front::before{content:"";position:absolute;left:10px;top:16px;bottom:16px;width:24px;background:radial-gradient(circle at 12px 12px,#0d1a33 6px,#b9c0cc 7px,transparent 9px) 0 0/24px 34px repeat-y}
+.book .label{background:#ffe46b;color:#1b3358;font-family:Kalam;font-weight:700;font-size:clamp(24px,4.4vw,34px);line-height:1.1;padding:12px 18px;border-radius:8px;transform:rotate(-2deg);box-shadow:3px 4px 0 #0004}
+.book .sub{font-size:17px;opacity:.9}
+.book .tap{font-family:Kalam;font-size:19px;background:#fff2;border-radius:20px;padding:4px 16px;animation:bob 1.6s ease-in-out infinite}
+.book.open{transform:translateX(22%)}
+.book.open .front{transform:rotateY(-168deg)}
+/* app */
+#app{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--desk);opacity:0;transition:opacity .6s}
+#app.show{opacity:1}
+.appbar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--bg);border-bottom:3px solid var(--ink)}
+.appbar .ttl{font-family:Kalam;font-weight:700;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.appbar button{min-height:40px;padding:4px 12px;font-size:16px;flex:none}
+.appbar .pg{font-size:15px;color:var(--soft);white-space:nowrap}
+.shell{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:0}
+.shell.noside{grid-template-columns:minmax(0,1fr)}.shell.noside #side{display:none}
+#side{overflow-y:auto;background:var(--bg);border-right:3px solid var(--ink);padding:10px 10px 40px}
+#side .it{display:flex;width:100%;text-align:left;border:0;border-radius:8px;min-height:38px;padding:4px 10px;font-size:16px;gap:6px;align-items:baseline;background:none}
+#side .it:hover{background:var(--blu)}#side .it.cur{background:var(--yel);font-weight:700}
+#side .it .d{margin-left:auto;color:var(--ok);font-weight:700}
+#side details{border:0;padding:0;margin:4px 0}#side summary{font-size:18px;padding:4px 6px}
+#scrim{position:fixed;inset:0;background:#0006;z-index:14;display:none}#scrim.on{display:block}
+.pages{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;perspective:1600px}
+.pages::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;padding:0 10px 50px;scroll-padding-top:72px;transition:transform .55s,opacity .55s;transform:scale(.93) rotateY(8deg);opacity:.45}
+.page.cur{transform:none;opacity:1}
+.page .sheet{margin:0 auto;min-height:100%}
+.qt{display:inline-block;font-size:13px;border-radius:8px;padding:0 7px;margin-right:4px;vertical-align:2px;background:var(--blu)}
+.qt.p{background:var(--grn)}.qt.s{background:var(--pur)}.qt.d{background:var(--pink)}
+.qbhead{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+.go{min-height:28px;padding:0 8px;font-size:14px;margin-left:auto;border-radius:12px}
+@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}#side{position:fixed;top:0;bottom:0;left:0;width:min(310px,86vw);z-index:15;transform:translateX(-105%);transition:transform .35s;box-shadow:8px 0 30px #0006}#side.open{transform:none}.shell.noside #side{display:block}}
+@media(max-width:600px){.appbar .pg{display:none}.page{padding:0 0 50px}}
+@media(max-width:820px){.eng{grid-template-columns:1fr 1fr}.eng .pane:first-child{grid-column:1/-1}}
+@media(max-width:600px){.sheet{padding-left:44px;margin:0;border-radius:0}.sheet::before{left:4px}.sheet{background-image:linear-gradient(90deg,transparent 36px,var(--margin) 36px,var(--margin) 38px,transparent 38px),repeating-linear-gradient(var(--bg) 0 29px,var(--line) 29px 30px)}
+.eng,.loop{grid-template-columns:1fr}.dres{grid-template-columns:1fr}table{font-size:15px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-family:Kalam;font-weight:700}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div id="cover">
+<button class="book" id="book" aria-label="Open the notebook">
+<div class="inside"><b>📚 Contents</b>M1 · JavaScript<br>M2 · TypeScript<br>M3 · Playwright<br>M4 · API Testing<br>M5 · SQL Testing<br>M6 · AI Testing<br>M7 · Interview Prep</div>
+<div class="front"><div class="label">QA Automation<br>Master Notes</div><div class="sub">Niranjan · 2026</div><div class="sub">JS · TS · Playwright · API · SQL · AI</div><div class="sub" id="cprog"></div><div class="tap">👆 Tap to open</div></div>
+</button>
+</div>
+
+<div id="app" aria-hidden="true">
+<header class="appbar">
+<button id="menu" aria-label="Show or hide topic list">☰</button>
+<span class="ttl" id="ttl">Contents</span>
+<span class="pg" id="pg"></span>
+<button id="pprev" aria-label="Previous page">◀</button><button id="pnext" aria-label="Next page">▶</button>
+<button id="theme" aria-label="Switch colour theme">🌙 Dark</button>
+<button id="closeBook" aria-label="Close the book">📕</button>
+</header>
+<div class="shell" id="shell">
+<aside id="side" aria-label="Topic list"></aside>
+<div class="pages" id="pages">
+<section class="page" data-key="contents" data-title="📚 Contents"><div class="sheet">
+<div class="top"><span>QA Automation Master Notes</span><span>Niranjan</span><span>Started: 03/12/2026</span><span>Contents</span></div>
+
+<h1>Automation QA Master Notebook</h1>
+<p>From beginner to 3-years-experience level: JavaScript → TypeScript → Playwright → API → SQL → AI Testing → Interviews. <span class="te">ప్రతి topic: English definition మొదట, తర్వాత సులభమైన తెలుగు explanation.</span></p>
+<p class="mk">Markers: ⭐ Important topic · 🔥 Frequently asked in interviews · 💻 Practical coding · 🧠 Remember · ⚠️ Common mistake · 🎯 Practice task</p>
+
+<p class="mk">👉 Swipe left/right (or use ◀ ▶ and arrow keys) to turn pages. ☰ opens the topic list. 🔍 Tap any note to zoom in.</p>
+
+<section id="contents">
+<h2>📚 Complete Table of Contents</h2>
+<p>Tick each topic when you finish it — your progress is saved in this browser. <span class="mk">🔥 = must-know first · ⭐ = high priority · plain = learn after the basics</span></p>
+<div class="box b-grn"><b>🎯 Practice bank:</b> <span id="qbTotal"></span> questions across every topic — Playwright-focused, with deep API and SQL sets. Tap any question to zoom in and write your answer.<div class="ctrl"><button class="pri" id="randQ">🎲 Random practice question</button><button id="randPW">🎭 Random Playwright</button><button id="randAPI">🔌 Random API</button><button id="randSQL">🗄️ Random SQL</button></div></div>
+<div class="box b-yel dash"><b>Overall progress:</b> <span id="ovTxt">0%</span><div class="bar"><i id="ovBar"></i></div></div>
+<div class="grid2" id="toc"></div>
+</section>
+</div></section>
+
+<section class="page" data-key="roadmap" data-title="🗺️ Roadmap"><div class="sheet">
+<div class="top"><span>QA Automation Master Notes</span><span>Learning plan</span></div>
+<section id="roadmap">
+<h2>🗺️ Learning Roadmap (12 weeks · ~2 hrs a day)</h2>
+<div class="road" id="road"></div>
+<div class="box b-grn"><b>🧠 Learning rules for this notebook</b>
+<ul class="ck"><li>One topic at a time. No skipping fundamentals.</li><li>Every code line explained. Type the code yourself — don't copy-paste.</li><li>Try the 🎯 practice <i>before</i> opening solutions. Paste your answers back to me in chat — I'll review and correct.</li><li>A revision test closes every module.</li></ul>
+<p class="te">ఒక్కో topic నేర్చుకుని, practice చేసి, తర్వాతే next topic కి వెళ్ళండి. Code ని చేత్తో type చేయండి — అప్పుడే గుర్తుంటుంది.</p></div>
+</section>
+</div></section>
+
+<!-- ================= TOPIC 1 ================= -->
+<section class="page" data-key="0-0" data-title="M1 · T1 · var, let, const"><div class="sheet">
+<div class="top"><span>M1 · JavaScript Fundamentals</span><span>Topic 1</span><span>Date: 03/12/2026</span></div>
+<nav class="nav" aria-label="Sections on this page">
+<a href="#t1">⭐ Basics</a><a href="#engine">▶ Animation</a><a href="#interview">🔥 Interview</a><a href="#practice">🎯 Practice</a><a href="#revise">✅ Revision</a>
+</nav>
+<p class="mk" style="margin:0">🔍 Tap any note box, code, table or question to zoom in. Questions open with space to write your answer.</p>
+<section id="t1">
+<h2>⭐ Module 1 · Topic 1 — Variables: <code>var</code>, <code>let</code>, <code>const</code></h2>
+
+<h3><span class="n">1</span><span class="hl">Topic & importance</span></h3>
+<p>Every Playwright test stores something: a URL, a username, a locator, a product name, a counter. All of that lives in <b>variables</b>. 🔥 "Difference between var, let and const" is asked in almost every JavaScript/automation interview, along with <i>hoisting</i> and <i>TDZ</i>.</p>
+
+<div class="grid2">
+<div class="box"><span class="tag">2. Definition (English)</span>
+<p>A <b>variable</b> is a named container that stores a value in memory, so we can use or change that value later by its name.</p>
+<ul class="ck"><li><code>var</code> — old way, function-scoped, can be re-declared.</li><li><code>let</code> — block-scoped, value can change.</li><li><code>const</code> — block-scoped, cannot be re-assigned.</li></ul></div>
+<div class="box b-pink"><span class="tag">3. Telugu explanation</span>
+<p class="te">Variable అంటే data ని memory లో store చేసే పేరు ఉన్న ఒక డబ్బా (box). Box కి పేరు పెట్టి, అందులో value పెడతాం, తర్వాత ఆ పేరుతో value ని వాడుకుంటాం.<br>
+<b>var</b> — పాత పద్ధతి. <code>{ }</code> block బయట కూడా కనిపిస్తుంది, అందుకే bugs వస్తాయి.<br>
+<b>let</b> — <code>{ }</code> లోపల మాత్రమే పని చేస్తుంది. Value మార్చుకోవచ్చు.<br>
+<b>const</b> — ఒకసారి value ఇచ్చాక మళ్ళీ కొత్త value assign చేయలేం.</p></div>
+</div>
+
+<div class="box b-yel"><b>🧠 Real-world example — three ways to store things</b>
+<div class="grid3">
+<div><b>const = bank locker number</b><br>Given once, never changes. <span class="te">ఒకసారి ఇచ్చిన నంబర్ మారదు.</span></div>
+<div><b>let = whiteboard in your cabin</b><br>You erase and rewrite it, only inside your room. <span class="te">మీ room లోనే, మార్చుకోవచ్చు.</span></div>
+<div><b>var = office notice board</b><br>Anyone in the whole office can overwrite it. <span class="te">అందరూ మార్చేస్తారు — confusion!</span></div>
+</div></div>
+
+<div class="grid2">
+<div class="box b-grn"><span class="tag">4. Why do we use it?</span>
+<ul class="ck"><li>Store test data once, reuse in many steps</li><li>Keep values readable: <code>BASE_URL</code> is clearer than a long URL repeated 20 times</li><li>Track changing values: counters, totals, retry attempts</li><li><code>const</code> protects values from accidental change</li></ul>
+<p class="te">ఒకే value ని మళ్ళీ మళ్ళీ type చేయకుండా, ఒక్కసారి store చేసి వాడుకోవడానికి.</p></div>
+<div class="box b-blu"><span class="tag">5. Where in real projects?</span>
+<ul class="ck"><li><code>const BASE_URL = process.env.BASE_URL</code> in config</li><li><code>const users = {...}</code> in test-data files</li><li><code>const loginBtn = page.getByRole('button', …)</code> locators</li><li><code>let total = 0</code> while adding cart prices</li><li><code>for (const item of products)</code> in data-driven loops</li></ul></div>
+</div>
+
+<h3><span class="n">6</span><span class="hl">Syntax & every line explained</span></h3>
+<pre><code class="js">var   city = 'Bengaluru';   // 1
+let   cartCount = 0;        // 2
+const BASE_URL = 'https://www.saucedemo.com'; // 3
+cartCount = 1;              // 4  ✅ let can change
+BASE_URL = 'other';         // 5  ❌ TypeError</code></pre>
+<div class="scroll"><table class="stack"><thead><tr><th>Line</th><th>What happens</th><th>తెలుగు</th></tr></thead><tbody>
+<tr><td>1</td><td><code>var</code> keyword + name <code>city</code> + <code>=</code> assigns the string value.</td><td class="te">city అనే box లో 'Bengaluru' పెట్టాం.</td></tr>
+<tr><td>2</td><td><code>let</code> creates a block-scoped variable starting at 0.</td><td class="te">cartCount 0 తో మొదలు, తర్వాత మారుతుంది.</td></tr>
+<tr><td>3</td><td><code>const</code> must get a value at declaration. UPPER_CASE is a convention for fixed config.</td><td class="te">const కి declare చేసేటప్పుడే value ఇవ్వాలి.</td></tr>
+<tr><td>4</td><td>Re-assignment without a keyword — allowed for <code>let</code>.</td><td class="te">let value మార్చడం OK.</td></tr>
+<tr><td>5</td><td>Re-assigning a <code>const</code> throws <code>TypeError: Assignment to constant variable.</code></td><td class="te">const ని మార్చితే error వస్తుంది.</td></tr>
+</tbody></table></div>
+
+<h4>⭐ Comparison table (write this in your notebook!)</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>Feature</th><th>var</th><th>let</th><th>const</th></tr></thead><tbody>
+<tr><td>Scope</td><td>Function</td><td>Block <code>{ }</code></td><td>Block <code>{ }</code></td></tr>
+<tr><td>Re-declare same name</td><td>✅ Yes</td><td>❌ No</td><td>❌ No</td></tr>
+<tr><td>Re-assign value</td><td>✅ Yes</td><td>✅ Yes</td><td>❌ No</td></tr>
+<tr><td>Hoisting</td><td>Hoisted, set to <code>undefined</code></td><td>Hoisted, but in TDZ</td><td>Hoisted, but in TDZ</td></tr>
+<tr><td>Use before declaring</td><td>Gives <code>undefined</code></td><td>ReferenceError</td><td>ReferenceError</td></tr>
+<tr><td>Must initialise?</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td>Use today?</td><td>⚠️ Avoid</td><td>When value changes</td><td>✅ Default choice</td></tr>
+</tbody></table></div>
+<div class="box b-pur"><b>🧠 Two new words</b><br><b>Hoisting</b> — before running, JS scans the file and reserves memory for all declarations. <span class="te">Code run అయ్యే ముందే JS అన్ని variables కి memory లో జాగా పెడుతుంది.</span><br>
+<b>TDZ (Temporal Dead Zone)</b> — the time between the start of the scope and the <code>let/const</code> line. Touching the variable there throws an error. <span class="te">let/const line కి ముందు ఆ variable ని వాడితే error — ఆ సమయమే "dead zone".</span></div>
+
+<h3><span class="n">7</span><span class="hl">💻 Practical code example</span></h3>
+<pre><code class="js">const site = 'saucedemo';
+let loginAttempts = 0;
+loginAttempts = loginAttempts + 1;
+loginAttempts++;
+console.log(site, loginAttempts);
+
+if (true) {
+  var oldStyle = 'I leak out of the block';
+  let newStyle = 'I stay inside the block';
+}
+console.log(oldStyle);
+console.log(newStyle);
+
+const user = { name: 'standard_user' };
+user.name = 'problem_user';   // changing INSIDE the object
+console.log(user.name);</code></pre>
+<div class="box b-grn"><span class="tag">8. Expected output</span>
+<pre><code>saucedemo 2
+I leak out of the block
+ReferenceError: newStyle is not defined</code></pre>
+<p>The script stops at the error, so the last three lines never run. Remove <code>console.log(newStyle)</code> and you will also see <code>problem_user</code> — because <b>const stops re-assignment, not changes inside an object</b>.</p>
+<p class="te">const object లోపల properties మార్చొచ్చు; కానీ <code>user = {}</code> లాగా పూర్తిగా కొత్త object assign చేయలేం.</p></div>
+
+<h3 id="engine"><span class="n">10</span><span class="hl">▶ Animated flow — how the JS engine runs your code</span></h3>
+<p>Press <b>Play</b> or use <b>Next</b>. Watch the yellow line, the memory table and the console change together.</p>
+<div class="engine">
+<div class="phase"><span id="ph1">Phase 1 · Memory creation (hoisting)</span><span id="ph2">Phase 2 · Execute line by line</span><span id="ph3">Error → script stops</span></div>
+<div class="eng">
+<div class="pane"><h5>📄 Code</h5><div id="code"></div></div>
+<div class="pane"><h5>🧠 Memory</h5><table class="mem"><thead><tr><th>Name</th><th>Value</th></tr></thead><tbody id="mem"></tbody></table></div>
+<div class="pane"><h5>🖥️ Console</h5><div class="con" id="con"></div></div>
+</div>
+<div class="say" id="say"></div>
+<div class="ctrl"><button id="prev">◀ Prev</button><button class="pri" id="play">▶ Play</button><button id="next">Next ▶</button><button id="reset">↺ Reset</button><span class="cnt" id="cnt"></span></div>
+</div>
+
+<h4>🔁 Animated: why <code>var</code> breaks loops and <code>let</code> fixes them 🔥</h4>
+<pre><code class="js">for (var i = 0; i &lt; 3; i++) { setTimeout(() =&gt; console.log(i), 100); }
+for (let j = 0; j &lt; 3; j++) { setTimeout(() =&gt; console.log(j), 100); }</code></pre>
+<div class="loop">
+<div class="lp v"><b>var i — ONE shared box</b><div class="boxes" id="vb"></div><div class="boxes" id="vq"></div><div class="con" id="vo" style="min-height:60px"></div></div>
+<div class="lp l"><b>let j — NEW box every round</b><div class="boxes" id="lb"></div><div class="boxes" id="lq"></div><div class="con" id="lo" style="min-height:60px"></div></div>
+</div>
+<p id="loopSay" class="box b-blu" style="min-height:70px"></p>
+<div class="ctrl"><button class="pri" id="lplay">▶ Play loop</button><button id="lnext">Next step ▶</button><button id="lreset">↺ Reset</button><span class="cnt" id="lcnt"></span></div>
+
+<div class="grid2">
+<div><h4>Flowchart: a JS file from start to end</h4>
+<div class="flow pulse" id="pflow">
+<div class="fn">1. Read the file (parse)</div><div class="fa"></div>
+<div class="fn">2. Memory phase: var → undefined, let/const → TDZ</div><div class="fa"></div>
+<div class="fn">3. Run line 1, 2, 3 … in order</div><div class="fa"></div>
+<div class="fn">4. Reach let/const line → TDZ ends, value stored</div><div class="fa"></div>
+<div class="fn">5. Error? → script stops. No error → finish ✅</div>
+</div></div>
+<div><h4>Interactive: which keyword should I use?</h4>
+<div class="dec">
+<div class="dq" id="dq">Will this value be <b>re-assigned</b> later?</div>
+<div class="ctrl" id="dbtn"><button data-a="no">No</button><button data-a="yes">Yes</button></div>
+<div class="dres"><div id="r-const"><b>const ✅</b><br>URLs, users, locators, arrays</div><div id="r-let"><b>let ✅</b><br>counters, totals, flags</div><div id="r-var"><b>var ⚠️</b><br>only in old code you can't change</div></div>
+<button id="dreset">↺ Ask again</button>
+</div></div>
+</div>
+
+<h3><span class="n">9</span><span class="hl">Real-time project example — Sauce Demo cart test</span></h3>
+<pre><code class="ts">import { test, expect } from '@playwright/test';
+
+const BASE_URL = 'https://www.saucedemo.com';       // fixed → const
+const products = ['sauce-labs-backpack', 'sauce-labs-bike-light']; // list won't be re-assigned
+
+test('add two products to cart', async ({ page }) =&gt; {
+  let cartCount = 0;                                  // changes → let, INSIDE the test
+  await page.goto(BASE_URL);
+  await page.locator('[data-test="username"]').fill('standard_user');
+  await page.locator('[data-test="password"]').fill('secret_sauce');
+  await page.locator('[data-test="login-button"]').click();
+
+  for (const item of products) {                       // new const every round
+    await page.locator(`[data-test="add-to-cart-${item}"]`).click();
+    cartCount++;
+  }
+  await expect(page.locator('.shopping_cart_badge')).toHaveText(String(cartCount));
+});</code></pre>
+<p>Result: the cart badge shows <b>2</b>, and the assertion passes. <span class="te"><code>cartCount</code> ని test లోపల పెట్టాం — అందువల్ల ప్రతి test 0 నుండి మొదలవుతుంది.</span></p>
+
+<h3><span class="n">11</span><span class="hl">Architecture — where each keyword lives in a framework</span></h3>
+<div class="box b-blu"><div class="tree">playwright-framework/
+├── config/env.ts          → const BASE_URL = process.env.BASE_URL
+├── test-data/users.ts     → export const users = { standard: {...} }
+├── pages/LoginPage.ts     → class fields (readonly locators)
+├── tests/cart.spec.ts     → const for data, let only for changing values
+└── playwright.config.ts   → export default defineConfig({...})  (no var anywhere)</div></div>
+
+<div class="grid2">
+<div class="box b-grn"><span class="tag">12. Advantages (let / const)</span><ul class="ck"><li>Block scope → no leaking values</li><li>const prevents accidental overwrite</li><li>Errors (TDZ) show bugs early</li><li>Code is easier to read: const says "won't change"</li></ul></div>
+<div class="box b-pink"><span class="tag">Disadvantages / limits</span><ul class="ck x"><li><code>var</code> leaks out of blocks, allows silent re-declare</li><li>const objects can still be changed inside (use <code>Object.freeze()</code>, which is shallow)</li><li>TDZ errors confuse beginners</li><li>Old tutorials still use var</li></ul></div>
+</div>
+
+<h3><span class="n">13</span><span class="hl">⚠️ Common mistakes & debugging</span></h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Mistake</th><th>Error you see</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Re-assigning a const</td><td><code>TypeError: Assignment to constant variable.</code></td><td>Use <code>let</code> if it must change</td></tr>
+<tr><td>Using let/const before its line</td><td><code>ReferenceError: Cannot access 'x' before initialization</code></td><td>Declare at the top of the block</td></tr>
+<tr><td>Using a variable outside its block</td><td><code>ReferenceError: x is not defined</code></td><td>Declare it in the outer scope</td></tr>
+<tr><td><code>const</code> without a value</td><td><code>SyntaxError: Missing initializer in const declaration</code></td><td>Give the value on the same line</td></tr>
+<tr><td>var in a loop with async code</td><td>No error — wrong values (3,3,3)</td><td>Use <code>let</code> or <code>for…of</code> with const</td></tr>
+<tr><td>Top-level <code>let</code> shared by tests in a spec file</td><td>Test passes alone, fails in a full run</td><td>Move it inside the test or a <code>beforeEach</code></td></tr>
+</tbody></table></div>
+<p class="te">🧠 Debug tip: error పేరు చదవండి — <b>TypeError</b> అంటే const మార్చారు, <b>ReferenceError</b> అంటే variable ఆ చోట కనిపించడం లేదు లేదా TDZ లో ఉంది.</p>
+</section>
+
+<section id="interview">
+<h3><span class="n">14</span><span class="hl">🔥 Interview questions & answers</span></h3>
+<h4>Basic</h4>
+<div class="qa"><b>🔥 Q1. Difference between var, let and const?</b><br>var is function-scoped and can be re-declared; let and const are block-scoped. let can be re-assigned, const cannot. <span class="te">var function మొత్తం కనిపిస్తుంది; let/const block లోపలే. let మార్చొచ్చు, const మార్చలేం.</span></div>
+<div class="qa"><b>🔥 Q2. What is hoisting?</b><br>JS moves declarations into memory before running code. var gets <code>undefined</code>; let/const stay uninitialised in the TDZ. <span class="te">Run కి ముందే declarations memory లోకి వెళ్తాయి.</span></div>
+<div class="qa"><b>Q3. Can we change a const object?</b><br>Yes, its properties. We cannot point the name to a new object. <span class="te">లోపల values మార్చొచ్చు, కొత్త object ఇవ్వలేం.</span></div>
+<h4>Intermediate</h4>
+<div class="qa"><b>🔥 Q4. What is the Temporal Dead Zone?</b><br>The period from the start of a block until the let/const line runs. Accessing the variable there throws ReferenceError. <span class="te">Declaration line కి ముందు ఉన్న "వాడకూడని" సమయం.</span></div>
+<div class="qa"><b>🔥 Q5. Output of the var vs let setTimeout loop?</b><br>var prints 3 3 3 (one shared variable, already 3 when timers fire). let prints 0 1 2 (a new binding per iteration). <span class="te">var కి ఒకటే box; let కి ప్రతి round కొత్త box.</span></div>
+<h4>Advanced (3 yrs)</h4>
+<div class="qa"><b>Q6. How do you make a config object truly read-only?</b><br><code>Object.freeze(obj)</code> — shallow, so nested objects need freezing too. In TypeScript, <code>as const</code> or <code>readonly</code> gives compile-time protection. <span class="te">freeze పై level మాత్రమే lock చేస్తుంది.</span></div>
+<div class="qa"><b>Q7. Why do style guides say "const by default"?</b><br>It signals intent, prevents accidental re-assignment and makes code review easier; switch to let only when a value truly changes.</div>
+<h4>Debugging question</h4>
+<div class="qa"><b>Q8. A teammate gets <code>Cannot access 'page' before initialization</code>. Cause?</b><br>They used a let/const variable above its declaration line (TDZ). Move the declaration up or reorder the code.</div>
+</section>
+
+<h3><span class="n">15</span><span class="hl">Scenario questions — 3 years experience</span></h3>
+<div class="qa"><b>S1. Your <code>checkout.spec.ts</code> has <code>let orderId;</code> at the top. Test 2 reads the order ID created in Test 1. It passes locally but fails in CI with parallel mode on. Why, and how do you fix it?</b>
+<details><summary>Show answer</summary>With <code>fullyParallel</code>, tests in one file can run in different worker processes, so Test 2 never sees the value. Make each test independent (create its own order, ideally through an API call in <code>beforeEach</code>), or, if the order truly matters, use <code>test.describe.configure({ mode: 'serial' })</code>. <span class="te">ప్రతి test తన data తానే తయారు చేసుకోవాలి.</span></details></div>
+<div class="qa"><b>S2. A login helper has <code>const PASSWORD = 'secret_sauce';</code> committed to GitHub. What would you change?</b>
+<details><summary>Show answer</summary>Read it from the environment: <code>const PASSWORD = process.env.SAUCE_PASSWORD;</code>, keep values in a git-ignored <code>.env</code>, and store them as secrets in Jenkins/GitHub Actions. <span class="te">Passwords ని code లో పెట్టకూడదు.</span></details></div>
+<div class="qa"><b>S3. A loop collects product names into an array with callbacks, but every entry is the last product. What's your first suspicion?</b>
+<details><summary>Show answer</summary>The loop uses <code>var</code>, so every callback shares one variable. Switch to <code>let</code> or <code>for (const p of products)</code>, or better, use <code>await</code> inside a <code>for…of</code>.</details></div>
+
+<section id="practice">
+<h3><span class="n">16</span><span class="hl">🎯 Hands-on practice (write first, then check)</span></h3>
+<p>Your answers save in this browser. When done, press <b>Copy all my answers</b> and paste them to me in chat — I'll review and correct them.</p>
+<div class="grid2">
+<div class="box"><b>🎯 Task 1.</b> Declare <code>BASE_URL</code> and <code>cartCount</code> with the right keywords. Increase the count 3 times and print both.<textarea data-k="p1" aria-label="Task 1 answer"></textarea></div>
+<div class="box"><b>🎯 Task 2.</b> Predict the output, without running it:<pre><code class="js">console.log(x);
+var x = 5;
+console.log(y);
+let y = 6;</code></pre><textarea data-k="p2" aria-label="Task 2 answer"></textarea></div>
+<div class="box"><b>🎯 Task 3.</b> Fix the bug:<pre><code class="js">const retries = 0;
+retries = retries + 1;</code></pre><textarea data-k="p3" aria-label="Task 3 answer"></textarea></div>
+<div class="box"><b>🎯 Task 4.</b> Rewrite so it prints 0 1 2:<pre><code class="js">for (var i = 0; i &lt; 3; i++) {
+  setTimeout(() =&gt; console.log(i), 0);
+}</code></pre><textarea data-k="p4" aria-label="Task 4 answer"></textarea></div>
+</div>
+
+<div id="qb00"></div>
+<h3><span class="n">18</span><span class="hl">📝 Assignment — Checkout summary</span></h3>
+<div class="box b-yel">
+<p>Write a small JS program for a checkout page:</p>
+<ol><li>A <code>customer</code> object with firstName, lastName and zip.</li><li>An array of 3 product prices: 29.99, 9.99, 15.99.</li><li>A <code>total</code> that starts at 0 — add each price in a loop.</li><li>Later update only the customer's zip (without creating a new object).</li><li>Print: <code>Ravi Kumar | ZIP 560001 | Total: 55.97</code> (use <code>toFixed(2)</code>).</li><li>Add a comment on every declaration saying <i>why</i> you chose const or let.</li></ol>
+<textarea data-k="asg" style="min-height:200px" aria-label="Assignment answer"></textarea>
+<details><summary>🔒 Solution — open only after you've tried</summary>
+<pre><code class="js">const customer = { firstName: 'Ravi', lastName: 'Kumar', zip: '500001' }; // name never points elsewhere → const
+const prices = [29.99, 9.99, 15.99];   // list is fixed → const
+let total = 0;                          // grows inside loop → let
+
+for (const price of prices) {           // new const each round
+  total += price;
+}
+customer.zip = '560001';                // allowed: changing a property
+
+console.log(`${customer.firstName} ${customer.lastName} | ZIP ${customer.zip} | Total: ${total.toFixed(2)}`);
+// Ravi Kumar | ZIP 560001 | Total: 55.97</code></pre></details>
+</div>
+<div class="done-row"><button class="pri" id="copyAns">📋 Copy all my answers</button><button id="clearAns">Clear answers</button></div>
+</section>
+
+<section id="revise">
+<h3><span class="n">17</span><span class="hl">✅ Notebook revision points</span></h3>
+<ul class="ck">
+<li>🧠 <b>const</b> by default, <b>let</b> when the value changes, <b>var</b> never in new code.</li>
+<li>🧠 var = function scope; let/const = block scope.</li>
+<li>🧠 All three are hoisted; var becomes <code>undefined</code>, let/const sit in the TDZ.</li>
+<li>🧠 const blocks re-assignment, not changes inside objects/arrays.</li>
+<li>🧠 TypeError → changed a const. ReferenceError → out of scope or TDZ.</li>
+<li>🧠 In Playwright, keep changing values inside the test, never shared at file level.</li>
+</ul>
+<div class="box b-grn"><b>Revision checklist</b> — tick when you can explain it without looking:
+<div class="grid3" id="rc"></div></div>
+<div class="done-row"><button class="pri" id="doneT1">✅ Mark Topic 1 complete</button><span class="mk">Next: <b>Topic 2 — Data types & operators</b>. Say "Next topic" in chat when ready.</span></div>
+</section>
+
+<div class="foot"><span class="cloud">Keep learning… one topic at a time 🙂</span></div>
+</div></section>
+</div></div></div>
+<div id="scrim"></div>
+<div class="toast" id="toast" role="status"></div>
+<div id="zov" role="dialog" aria-modal="true" aria-label="Zoomed note"><div class="zcard" id="zcard"></div></div>
+
+<script src="qbank.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem('qan_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('qan_'+k,JSON.stringify(v))}catch(e){}}};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800)};
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* syntax highlight */
+const KW=/(\/\/.*$)|('(?:[^'\\\n]|\\.)*'|`[^`]*`|"[^"\n]*")|\b(var|let|const|function|return|if|else|for|of|await|async|import|from|export|new|true|false|class)\b|\b(\d+(?:\.\d+)?)\b/gm;
+document.querySelectorAll('pre code').forEach(el=>{const src=el.textContent;let out='',last=0;src.replace(KW,(m,c,s,k,n,i)=>{out+=esc(src.slice(last,i));out+=c?`<span class="c">${esc(m)}</span>`:s?`<span class="s">${esc(m)}</span>`:k?`<span class="k">${m}</span>`:`<span class="m">${m}</span>`;last=i+m.length;return m});el.innerHTML=out+esc(src.slice(last))});
+
+/* TOC */
+const MODS=[
+{t:'M1 · JavaScript Fundamentals',x:[[3,'Variables: var, let, const'],[3,'Data types & operators'],[3,'Functions & arrow functions'],[3,'Conditions & loops'],[3,'Arrays & objects'],[3,'map, filter, reduce'],[2,'Destructuring, spread & rest'],[2,'Callbacks'],[3,'Promises'],[3,'async / await'],[3,'Exception handling (try/catch)'],[3,'Classes & objects'],[2,'OOP concepts'],[2,'Inheritance & encapsulation'],[3,'Modules: import / export']]},
+{t:'M2 · TypeScript',x:[[3,'Types & interfaces'],[2,'Generics'],[2,'Enums'],[3,'Access modifiers (public/private/readonly)']]},
+{t:'M3 · Playwright Automation',x:[[3,'What is Playwright?'],[3,'Architecture & working'],[3,'Installation & setup'],[1,'JS vs TS with Playwright'],[3,'Locators & selectors'],[3,'Browser, BrowserContext, Page'],[3,'Actions & assertions'],[3,'Auto-waiting'],[3,'Dropdowns, alerts, frames, windows'],[2,'Tables & dynamic elements'],[3,'Hooks & fixtures'],[3,'Page Object Model (POM)'],[3,'Data-driven testing'],[2,'API integration in UI tests'],[3,'Authentication & storageState'],[2,'Cross-browser testing'],[3,'Parallel execution'],[2,'Tags & annotations'],[2,'Retry mechanism'],[3,'Screenshots, videos, traces'],[2,'HTML & Allure reports'],[2,'Environment variables'],[3,'Git & GitHub'],[3,'Jenkins CI/CD'],[3,'Framework architecture'],[3,'E-commerce project (end-to-end)']]},
+{t:'M4 · API Testing',x:[[3,'API fundamentals'],[3,'HTTP methods'],[3,'Status codes'],[3,'Headers, params, body'],[3,'JSON'],[3,'Authentication vs authorization'],[3,'CRUD operations'],[2,'Postman collections'],[3,'API assertions'],[3,'Playwright APIRequestContext'],[3,'GET/POST/PUT/PATCH/DELETE automation'],[3,'API chaining'],[2,'Schema validation'],[3,'Positive & negative testing'],[2,'API automation framework']]},
+{t:'M5 · SQL Testing',x:[[2,'Database fundamentals'],[2,'Tables, rows, columns'],[3,'Primary & foreign keys'],[3,'SELECT, INSERT, UPDATE, DELETE'],[3,'WHERE, ORDER BY, GROUP BY'],[3,'Aggregate functions'],[3,'Joins: INNER, LEFT, RIGHT, FULL'],[2,'Subqueries'],[2,'Constraints'],[3,'Finding duplicate records'],[2,'NULL values'],[3,'Real-time QA SQL queries'],[3,'SQL interview problems']]},
+{t:'M6 · AI Testing',x:[[2,'What is AI testing?'],[2,'Traditional vs AI testing'],[2,'Testing AI-generated outputs'],[2,'Prompt testing'],[2,'LLM testing fundamentals'],[3,'Hallucination testing'],[2,'Accuracy & consistency'],[2,'Bias & safety testing'],[2,'AI test-case generation'],[3,'AI-powered Playwright automation'],[2,'MCP fundamentals'],[2,'Practical AI testing project']]},
+{t:'M7 · Interview Preparation',x:[[3,'Basic → advanced question banks'],[3,'Real-time project scenarios'],[3,'Debugging questions'],[3,'Framework design questions'],[2,'Mock interview rounds'],[2,'Final revision tests']]}];
+const done=store.get('done',{});
+const mark=p=>p===3?' 🔥':p===2?' ⭐':'';
+$('#toc').innerHTML=MODS.map((m,mi)=>`<div class="mod"><h4><span>${m.t}</span><span class="mk" id="mc${mi}"></span></h4><div class="bar"><i id="mb${mi}"></i></div><ol>${m.x.map(([p,n],ti)=>`<li><label><input type="checkbox" data-id="${mi}-${ti}">${n}${mark(p)}${mi===0&&ti===0?' <span class="now">← now</span>':''}<button class="go" data-go="${mi}-${ti}" aria-label="Open page">→</button></label></li>`).join('')}</ol></div>`).join('');
+const prog=()=>{let all=0,dn=0;MODS.forEach((m,mi)=>{const c=m.x.filter((_,ti)=>done[mi+'-'+ti]).length;all+=m.x.length;dn+=c;$('#mc'+mi).textContent=c+'/'+m.x.length;$('#mb'+mi).style.width=(c/m.x.length*100)+'%'});const pc=Math.round(dn/all*100);$('#ovTxt').textContent=`${pc}% · ${dn} of ${all} topics`;$('#ovBar').style.width=pc+'%';$('#cprog').textContent=`Progress: ${pc}% (${dn}/${all} topics)`;
+document.querySelectorAll('input[data-sync]').forEach(i=>i.checked=!!done[i.dataset.sync]);
+document.querySelectorAll('#toc input').forEach(i=>i.checked=!!done[i.dataset.id]);
+document.querySelectorAll('#side [data-go]').forEach(b=>{const d=b.querySelector('.d');if(d)d.textContent=done[b.dataset.go]?'✓':''})};
+const setDone=(id,v)=>{done[id]=v;store.set('done',done);prog()};
+document.querySelectorAll('#toc input').forEach(i=>i.addEventListener('change',()=>setDone(i.dataset.id,i.checked)));
+
+/* practice bank */
+const QB=window.QB||{};
+const TY={c:'💡 Concept',p:'💻 Code',s:'🧩 Scenario',d:'🐞 Debug'};
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
+const qHTML=(key,title)=>{const L=QB[key]||[];if(!L.length)return'';
+ return `<div class="qbhead"><h3>🎯 ${title} (${L.length})</h3><span class="mk">💡 concept · 💻 code · 🧩 scenario · 🐞 debug</span></div>`+L.map(([t,q,a],i)=>`<div class="qa" data-qk="${key}"><span class="qt ${t}">${TY[t]}</span> <b>Q${i+1}. ${fmt(q)}</b><details><summary>Show answer</summary>${fmt(a)}</details></div>`).join('')};
+const SCHEMA=`<div class="box b-blu"><b>🗄️ Practice database used in these questions</b><div class="tree">users       (id, name, email, city, created_at)
+orders      (id, user_id → users.id, amount, status, order_date)
+products    (id, name, price, stock)
+order_items (order_id → orders.id, product_id → products.id, qty)</div></div>`;
+$('#qb00').innerHTML=qHTML('0-0','More Playwright practice');
+$('#qbTotal').textContent=Object.values(QB).reduce((s,l)=>s+l.length,0);
+
+/* one page per topic */
+const pagesEl=$('#pages'),t1=document.querySelector('.page[data-key="0-0"]');
+const notes=store.get('notes',{});
+let after=t1,flat=0;
+MODS.forEach((m,mi)=>m.x.forEach(([p,n],ti)=>{flat++;if(mi===0&&ti===0)return;
+ const s=document.createElement('section');s.className='page';s.dataset.key=mi+'-'+ti;s.dataset.title=`M${mi+1} · T${ti+1} · ${n}`;
+ s.innerHTML=`<div class="sheet"><div class="top"><span>${m.t}</span><span>Topic ${ti+1} of ${m.x.length}</span><span>Notebook page ${flat}</span></div>
+ <h2>${mark(p).trim()} ${n}</h2><p class="mk">Priority: ${p===3?'🔥 Must-know':p===2?'⭐ High':'Normal'}</p>
+ <details class="box b-yel dash"><summary>📝 Full notes for this topic are coming next</summary>Finish the topics before it, then say <b>"Next topic"</b> in chat. I'll write this page in the same 18-part format: definition, Telugu, code, animation, interview questions, practice.<p class="te" style="margin:6px 0 0">ముందు topics పూర్తి చేసి, chat లో "Next topic" అని చెప్పండి. ఇప్పుడు కింద ఉన్న practice questions try చేయండి.</p></details>
+ ${mi===4?SCHEMA:''}${qHTML(mi+'-'+ti,'Practice questions')}
+ <h3>✍️ My own notes for this topic</h3><textarea data-n="${mi}-${ti}" aria-label="My notes"></textarea>
+ <p><label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" data-sync="${mi}-${ti}" style="width:20px;height:20px;accent-color:var(--ok)">Mark this topic complete</label></p></div>`;
+ after.after(s);after=s;}));
+document.querySelectorAll('textarea[data-n]').forEach(t=>{t.value=notes[t.dataset.n]||'';t.addEventListener('input',()=>{notes[t.dataset.n]=t.value;store.set('notes',notes)})});
+pagesEl.addEventListener('change',e=>{const s=e.target.dataset&&e.target.dataset.sync;if(s)setDone(s,e.target.checked)});
+const PG=[...pagesEl.querySelectorAll('.page')];
+
+/* side list */
+$('#side').innerHTML=`<button class="it" data-go="contents">📚 Contents & progress</button><button class="it" data-go="roadmap">🗺️ Roadmap</button>`+MODS.map((m,mi)=>`<details${mi===0?' open':''}><summary>${m.t}</summary>${m.x.map(([p,n],ti)=>`<button class="it" data-go="${mi}-${ti}"><span>${ti+1}. ${n}</span><span class="d"></span></button>`).join('')}</details>`).join('');
+prog();
+
+/* page navigation */
+let cur=0;
+const isMob=()=>matchMedia('(max-width:900px)').matches;
+const sideOpen=o=>{if(isMob()){$('#side').classList.toggle('open',o);$('#scrim').classList.toggle('on',o)}else $('#shell').classList.toggle('noside',!o)};
+const goTo=(i,instant)=>{i=Math.max(0,Math.min(PG.length-1,i));pagesEl.scrollTo({left:i*pagesEl.clientWidth,behavior:instant?'auto':'smooth'});setCur(i)};
+const goKey=k=>{const i=PG.findIndex(p=>p.dataset.key===k);if(i>=0)goTo(i)};
+function setCur(i){if(i===cur&&PG[i].classList.contains('cur'))return;cur=i;PG.forEach((p,j)=>p.classList.toggle('cur',j===i));
+ $('#ttl').textContent=PG[i].dataset.title;$('#pg').textContent=`Page ${i+1} / ${PG.length}`;store.set('page',PG[i].dataset.key);
+ const key=PG[i].dataset.key;document.querySelectorAll('#side .it').forEach(b=>{const on=b.dataset.go===key;b.classList.toggle('cur',on);if(on){const d=b.closest('details');if(d)d.open=true;b.scrollIntoView({block:'nearest'})}});}
+let st;pagesEl.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>setCur(Math.round(pagesEl.scrollLeft/pagesEl.clientWidth)),60)});
+window.addEventListener('resize',()=>{pagesEl.scrollTo({left:cur*pagesEl.clientWidth})});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();goKey(g.dataset.go);if(isMob())sideOpen(false)});
+$('#pprev').addEventListener('click',()=>goTo(cur-1));$('#pnext').addEventListener('click',()=>goTo(cur+1));
+$('#menu').addEventListener('click',()=>sideOpen(isMob()?!$('#side').classList.contains('open'):$('#shell').classList.contains('noside')));
+$('#scrim').addEventListener('click',()=>sideOpen(false));
+document.addEventListener('keydown',e=>{if(!$('#app').classList.contains('show')||$('#zov').classList.contains('open'))return;if(/TEXTAREA|INPUT/.test(e.target.tagName))return;if(e.key==='ArrowRight')goTo(cur+1);if(e.key==='ArrowLeft')goTo(cur-1)});
+
+/* cover open / close */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#book').addEventListener('click',()=>{$('#book').classList.add('open');
+ setTimeout(()=>{$('#app').classList.add('show');$('#app').removeAttribute('aria-hidden');const k=store.get('page','contents');const i=Math.max(0,PG.findIndex(p=>p.dataset.key===k));cur=-1;goTo(i,true);$('#cover').classList.add('gone')},reduce?0:1250)});
+$('#closeBook').addEventListener('click',()=>{$('#cover').classList.remove('gone');$('#app').classList.remove('show');$('#app').setAttribute('aria-hidden','true');setTimeout(()=>$('#book').classList.remove('open'),reduce?0:350)});
+
+/* roadmap */
+const RD=[['Week 1','JS: variables, types, functions, loops'],['Week 2','JS: arrays, objects, map/filter/reduce, async'],['Week 3','JS OOP + TypeScript'],['Week 4','Playwright basics, locators, assertions'],['Week 5','Frames, windows, tables, hooks, fixtures'],['Week 6','POM, data-driven, auth, env vars'],['Week 7','Reports, traces, parallel, retries, tags'],['Week 8','API testing: Postman + APIRequestContext'],['Week 9','SQL for QA + DB validation'],['Week 10','Git, GitHub, Jenkins CI/CD, framework design'],['Week 11','AI testing, LLMs, MCP'],['Week 12','E-commerce project + mock interviews']];
+$('#road').innerHTML=RD.map((r,i)=>`<div class="wk${i===0?' here':''}"><b>${r[0]}</b>${r[1]}</div>`).join('');
+
+/* engine stepper */
+const CODE=['console.log(a);','var a = 10;','let b = 20;','const c = 30;','b = 25;','console.log(a, b, c);','c = 40;'];
+const T='<span class="tdz">⛔ TDZ</span>';
+const ST=[
+{ph:0,line:-1,mem:{},out:[],say:'Before running, JS reads the whole file. Nothing is in memory yet.',te:'Run చేసే ముందు JS మొత్తం file చదువుతుంది.'},
+{ph:0,line:-1,mem:{a:'undefined',b:T,c:T},fl:['a','b','c'],out:[],say:'Hoisting: <b>var a</b> gets <code>undefined</code>. <b>let b</b> and <b>const c</b> are reserved but locked in the TDZ.',te:'var కి undefined వస్తుంది; let/const lock (TDZ) లో ఉంటాయి.'},
+{ph:1,line:0,mem:{a:'undefined',b:T,c:T},out:['undefined'],say:'Line 1 prints <code>a</code> before line 2 — but it is <code>undefined</code>, not an error. That is var hoisting.',te:'Error రాదు, undefined print అవుతుంది — ఇదే var hoisting.'},
+{ph:1,line:1,mem:{a:'10',b:T,c:T},fl:['a'],out:['undefined'],say:'Line 2 stores 10 in <b>a</b>.',te:'ఇప్పుడు a లో 10 పెట్టాం.'},
+{ph:1,line:2,mem:{a:'10',b:'20',c:T},fl:['b'],out:['undefined'],say:'Line 3: the TDZ for <b>b</b> ends. b = 20.',te:'b కి TDZ అయిపోయింది, value 20.'},
+{ph:1,line:3,mem:{a:'10',b:'20',c:'30 🔒'},fl:['c'],out:['undefined'],say:'Line 4: <b>c</b> = 30 and is locked 🔒 — it can never be re-assigned.',te:'c = 30, ఇక మార్చలేం.'},
+{ph:1,line:4,mem:{a:'10',b:'25',c:'30 🔒'},fl:['b'],out:['undefined'],say:'Line 5: let can change, so b becomes 25.',te:'let కాబట్టి b ని 25 గా మార్చొచ్చు.'},
+{ph:1,line:5,mem:{a:'10',b:'25',c:'30 🔒'},out:['undefined','10 25 30'],say:'Line 6 prints all three values.',te:'మూడు values print అయ్యాయి.'},
+{ph:2,line:6,err:1,mem:{a:'10',b:'25',c:'30 🔒'},out:['undefined','10 25 30','!TypeError: Assignment to constant variable.'],say:'Line 7 tries to change a const → <b>TypeError</b>. The script stops here.',te:'const ని మార్చడానికి ప్రయత్నించాం — error వచ్చి script ఆగిపోయింది.'}];
+let si=0,timer=null;
+const render=()=>{const s=ST[si];
+$('#code').innerHTML=CODE.map((c,i)=>`<div class="cl${i===s.line?(s.err?' err':' on'):''}"><span class="ln">${i+1}</span>${esc(c)}</div>`).join('');
+$('#mem').innerHTML=Object.keys(s.mem).length?Object.entries(s.mem).map(([k,v])=>`<tr><td>${k}</td><td class="${(s.fl||[]).includes(k)?'flash':''}">${v}</td></tr>`).join(''):'<tr><td colspan="2" class="mk">(empty)</td></tr>';
+$('#con').innerHTML=s.out.map(o=>o[0]==='!'?`<div class="e">✖ ${esc(o.slice(1))}</div>`:`<div>&gt; ${esc(o)}</div>`).join('');
+['#ph1','#ph2','#ph3'].forEach((p,i)=>$(p).classList.toggle('on',s.ph===i));
+$('#say').innerHTML=`<p style="margin:0">${s.say}</p><p class="te" style="margin:4px 0 0">${s.te}</p>`;
+$('#cnt').textContent=`Step ${si+1} / ${ST.length}`;};
+const stop=()=>{clearInterval(timer);timer=null;$('#play').textContent='▶ Play'};
+$('#next').addEventListener('click',()=>{stop();if(si<ST.length-1){si++;render()}});
+$('#prev').addEventListener('click',()=>{stop();if(si>0){si--;render()}});
+$('#reset').addEventListener('click',()=>{stop();si=0;render()});
+$('#play').addEventListener('click',()=>{if(timer){stop();return}if(si>=ST.length-1)si=0;render();$('#play').textContent='⏸ Pause';timer=setInterval(()=>{if(si<ST.length-1){si++;render()}else stop()},2200)});
+render();
+
+/* loop animation */
+const LS=[
+{v:[],vq:0,vo:[],l:[],lq:0,lo:[],say:'Both loops are about to start. Each round schedules a timer that prints the variable <i>later</i>.'},
+{v:[0],vq:1,vo:[],l:[0],lq:1,lo:[],say:'Round 1: var has one box i = 0. let creates a brand-new box j = 0. Timer #1 waits.'},
+{v:[1],vq:2,vo:[],l:[0,1],lq:2,lo:[],say:'Round 2: var <b>overwrites</b> its single box to 1. let makes a second box j = 1.'},
+{v:[2],vq:3,vo:[],l:[0,1,2],lq:3,lo:[],say:'Round 3: var box = 2. let now has three separate boxes: 0, 1, 2.'},
+{v:[3],vq:3,vo:[],l:[0,1,2],lq:3,lo:[],say:'Loop ends: i++ makes var\'s only box <b>3</b>. let\'s boxes stay 0, 1, 2. <span class="te">var box 3 అయిపోయింది!</span>'},
+{v:[3],vq:0,vo:['3','3','3'],l:[0,1,2],lq:0,lo:['0','1','2'],say:'Timers fire: all var timers read the same box → <b>3 3 3</b>. Each let timer reads its own box → <b>0 1 2</b>. <span class="te">అందుకే loops లో let వాడాలి.</span>'}];
+let li=0,lt=null;
+const lr=()=>{const s=LS[li];
+$('#vb').innerHTML=s.v.map(x=>`<div class="vb">i<b>${x}</b></div>`).join('')||'<span class="mk">no box yet</span>';
+$('#lb').innerHTML=s.l.map((x,k)=>`<div class="vb">j (round ${k+1})<b>${x}</b></div>`).join('')||'<span class="mk">no box yet</span>';
+$('#vq').innerHTML=Array.from({length:s.vq},(_,k)=>`<span class="chip">⏱ timer ${k+1}</span>`).join('');
+$('#lq').innerHTML=Array.from({length:s.lq},(_,k)=>`<span class="chip">⏱ timer ${k+1}</span>`).join('');
+$('#vo').innerHTML=s.vo.map(o=>`<div>&gt; ${o}</div>`).join('');$('#lo').innerHTML=s.lo.map(o=>`<div>&gt; ${o}</div>`).join('');
+$('#loopSay').innerHTML=s.say;$('#lcnt').textContent=`Step ${li+1} / ${LS.length}`};
+const lstop=()=>{clearInterval(lt);lt=null;$('#lplay').textContent='▶ Play loop'};
+$('#lnext').addEventListener('click',()=>{lstop();if(li<LS.length-1){li++;lr()}});
+$('#lreset').addEventListener('click',()=>{lstop();li=0;lr()});
+$('#lplay').addEventListener('click',()=>{if(lt){lstop();return}if(li>=LS.length-1)li=0;lr();$('#lplay').textContent='⏸ Pause';lt=setInterval(()=>{if(li<LS.length-1){li++;lr()}else lstop()},2000)});
+lr();
+
+/* decision flow */
+let dstep=0;
+const dres=()=>{dstep=0;$('#dq').innerHTML='Will this value be <b>re-assigned</b> later?';['const','let','var'].forEach(k=>$('#r-'+k).className='')};
+$('#dbtn').addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
+if(dstep===0){if(a==='no'){$('#r-const').className='hit';$('#dq').innerHTML='➜ Use <b>const</b>. Most variables in tests end here.';dstep=2}else{$('#dq').innerHTML='Are you editing <b>old code</b> that already uses var and can\'t be refactored now?';dstep=1}}
+else if(dstep===1){if(a==='no'){$('#r-let').className='hit';$('#dq').innerHTML='➜ Use <b>let</b>.'}else{$('#r-var').className='hitb';$('#dq').innerHTML='➜ Keep <b>var</b> for now, but plan to refactor to let/const.'}dstep=2}});
+$('#dreset').addEventListener('click',dres);
+
+/* answers */
+const ans=store.get('ans',{});
+document.querySelectorAll('textarea[data-k]').forEach(t=>{t.value=ans[t.dataset.k]||'';t.addEventListener('input',()=>{ans[t.dataset.k]=t.value;store.set('ans',ans)})});
+$('#copyAns').addEventListener('click',async()=>{const names={p1:'Task 1',p2:'Task 2',p3:'Task 3',p4:'Task 4',asg:'Assignment'};const txt='Topic 1 (var/let/const) — my answers, please review:\n\n'+Object.keys(names).map(k=>`## ${names[k]}\n${ans[k]||'(not attempted)'}`).join('\n\n')+Object.values(zans).filter(z=>z&&z.a&&z.a.trim()).map(z=>`\n\n## Q: ${z.q}\n${z.a}`).join('');try{await navigator.clipboard.writeText(txt);toast('Copied! Paste it in chat for review')}catch(e){toast('Copy blocked — select the text and copy manually')}});
+$('#clearAns').addEventListener('click',()=>{document.querySelectorAll('textarea[data-k]').forEach(t=>{t.value='';ans[t.dataset.k]=''});store.set('ans',ans);toast('Answers cleared')});
+
+/* revision checklist */
+const RC=['Define a variable in English & Telugu','Draw the var/let/const table','Explain hoisting','Explain TDZ with an example','Explain the 3 3 3 vs 0 1 2 loop','Why const by default','Fix TypeError & ReferenceError','Where to keep let in a Playwright test'];
+const rc=store.get('rc',{});
+$('#rc').innerHTML=RC.map((r,i)=>`<label style="display:flex;gap:8px;align-items:baseline;cursor:pointer"><input type="checkbox" data-r="${i}" style="width:18px;height:18px;accent-color:var(--ok)"${rc[i]?' checked':''}>${r}</label>`).join('');
+$('#rc').addEventListener('change',e=>{const i=e.target.dataset.r;if(i==null)return;rc[i]=e.target.checked;store.set('rc',rc)});
+/* theme */
+const root=document.documentElement;
+const eff=()=>root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+const thLbl=()=>{$('#theme').textContent=eff()==='dark'?'☀️ Light':'🌙 Dark'};
+const th0=store.get('theme',null);if(th0)root.dataset.theme=th0;thLbl();
+$('#theme').addEventListener('click',()=>{const t=eff()==='dark'?'light':'dark';root.dataset.theme=t;store.set('theme',t);thLbl()});
+
+/* zoom */
+const Z0=[...document.querySelectorAll('.sheet .box, .sheet .qa, .sheet pre, .sheet .scroll, .sheet .fn, .sheet .wk')].filter(e=>!e.closest('#toc')&&e.id!=='loopSay');
+const Z=Z0.filter(e=>!Z0.some(o=>o!==e&&o.contains(e)));
+Z.forEach(e=>e.classList.add('zoomable'));
+const zans=store.get('zans',{});
+let zi=-1;
+const zopen=i=>{zi=i;const el=Z[i],card=$('#zcard');
+let body;
+if(el.classList.contains('qa')){
+ const q=el.querySelector('b').innerHTML;const cl=el.cloneNode(true);cl.querySelector('b').remove();cl.querySelectorAll('.qt').forEach(x=>x.remove());
+ cl.querySelectorAll('details').forEach(d=>{const s=d.querySelector('summary');if(s)s.remove();d.replaceWith(...d.childNodes)});
+ const tq=el.querySelector('.qt');const pgT=el.closest('.page')?.dataset.title||'';
+ body=`<span class="tag">${tq?tq.textContent+' · practice':'🔥 Interview question'}</span> <span class="mk">${esc(pgT)}</span><div class="zq">${q}</div><label for="zta" style="font-family:Kalam;font-weight:700">✍️ Write your answer (English or తెలుగు):</label><textarea id="zta"></textarea><div class="ctrl"><button class="pri" id="zrev">👀 Check model answer</button><span class="mk" id="zsv"></span></div><div class="zans" id="za" hidden><b>✅ Model answer</b><br>${cl.innerHTML}</div>`;
+}else{body=el.cloneNode(true).outerHTML}
+card.innerHTML=`<div class="zbar"><button id="zp">◀ Prev</button><button id="zn">Next ▶</button><span class="mk">${i+1} / ${Z.length}</span><button class="sp" id="zx">✕ Close</button></div>${body}`;
+card.querySelectorAll('.zoomable').forEach(e=>e.classList.remove('zoomable'));
+const ta=card.querySelector('#zta');
+if(ta){const qt=el.querySelector('b').textContent;let h=0;for(const ch of qt)h=(h*31+ch.codePointAt(0))|0;const key='z'+h;ta.value=(zans[key]||{}).a||'';
+ ta.addEventListener('input',()=>{zans[key]={q:qt,a:ta.value};store.set('zans',zans);$('#zsv').textContent='Saved ✓'});
+ $('#zrev').addEventListener('click',()=>{const a=$('#za');a.hidden=!a.hidden;$('#zrev').textContent=a.hidden?'👀 Check model answer':'🙈 Hide answer'});}
+card.querySelectorAll('textarea[data-k]').forEach(t=>{const k=t.dataset.k;t.value=ans[k]||'';t.addEventListener('input',()=>{ans[k]=t.value;store.set('ans',ans);const o=document.querySelector(`.sheet textarea[data-k="${k}"]`);if(o)o.value=t.value})});
+$('#zp').addEventListener('click',()=>zopen((zi-1+Z.length)%Z.length));
+$('#zn').addEventListener('click',()=>zopen((zi+1)%Z.length));
+$('#zx').addEventListener('click',zclose);
+$('#zov').classList.add('open');document.body.style.overflow='hidden';
+const zc=$('#zcard');zc.style.animation='none';void zc.offsetWidth;zc.style.animation='';
+(ta||$('#zx')).focus({preventScroll:true});};
+function zclose(){$('#zov').classList.remove('open');document.body.style.overflow='';if(Z[zi])Z[zi].focus?.()}
+pagesEl.addEventListener('click',e=>{if(e.target.closest('button,a,input,textarea,summary,label,select,details'))return;const z=e.target.closest('.zoomable');if(!z)return;zopen(Z.indexOf(z))});
+$('#zov').addEventListener('click',e=>{if(e.target.id==='zov')zclose()});
+document.addEventListener('keydown',e=>{if(!$('#zov').classList.contains('open'))return;if(e.key==='Escape')zclose();if(e.target.tagName==='TEXTAREA')return;if(e.key==='ArrowRight')zopen((zi+1)%Z.length);if(e.key==='ArrowLeft')zopen((zi-1+Z.length)%Z.length)});
+
+/* random practice */
+const rand=pre=>{const L=Z.filter(e=>e.dataset.qk&&(!pre||pre.some(p=>e.dataset.qk.startsWith(p))));if(L.length)zopen(Z.indexOf(L[Math.floor(Math.random()*L.length)]))};
+$('#randQ').addEventListener('click',()=>rand());
+$('#randPW').addEventListener('click',()=>rand(['2-']));
+$('#randAPI').addEventListener('click',()=>rand(['3-']));
+$('#randSQL').addEventListener('click',()=>rand(['4-']));
+
+$('#doneT1').addEventListener('click',()=>{done['0-0']=true;store.set('done',done);const cb=document.querySelector('#toc input[data-id="0-0"]');if(cb)cb.checked=true;prog();toast('Topic 1 complete 🎉 — say "Next topic" in chat')});
+}
+</script>
+</body>
+</html>
