@@ -190,6 +190,15 @@ body{overflow:hidden}
 .en-only .te,.en-only [lang=te],.en-only .tbox{display:none!important}
 .lu{display:inline-block;vertical-align:-3px;flex:none}
 .qic{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--blu);margin-right:6px;vertical-align:-8px;color:var(--ink);box-shadow:2px 3px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
+.vbtn{background:#1a2447;color:#e8f7ff;border-color:#22d3ee}
+#vmod{position:fixed;inset:0;z-index:300;background:rgba(5,8,20,.88);display:none;align-items:center;justify-content:center;padding:16px}
+#vmod.on{display:flex}
+#vmod .vbox{width:min(100%,1100px);background:#0f1730;border:2px solid #22d3ee;border-radius:18px;box-shadow:0 0 40px rgba(34,211,238,.35);overflow:hidden}
+#vmod .vhd{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#e8f7ff;font:600 15px/1.3 system-ui,sans-serif}
+#vmod .vhd span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#vmod .vhd button{min-height:40px;min-width:44px;border-radius:10px;border:1.5px solid #22d3ee;background:#131d3d;color:#e8f7ff;font-size:18px;cursor:pointer}
+#vmod video{display:block;width:100%;aspect-ratio:16/9;background:#070b18}
+#vmod .verr{display:none;padding:14px;color:#fda4af;font:14px system-ui,sans-serif}
 .xbtn{min-height:36px;padding:2px 14px;font-size:15px;border-radius:12px;margin:6px 0 2px;background:var(--grn);border-color:var(--ok)}
 .tflow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;counter-reset:tf;margin:8px 0}
 .tfc{border:2.5px solid var(--ink);border-radius:14px;padding:8px 12px;background:var(--bg);position:relative;box-shadow:3px 4px 0 color-mix(in srgb,var(--ink) 14%,transparent)}
@@ -611,7 +620,7 @@ const TY={c:'💡 Concept',p:'💻 Code',s:'🧩 Scenario',d:'🐞 Debug'};
 const fmt=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
 const ico=(n,s)=>{const L=window.LUCIDE||{};const p=L[n]||L['circle-help']||'';return `<svg class="lu" viewBox="0 0 24 24" width="${s||20}" height="${s||20}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`};window.PWI_ICO=ico;
 const qHTML=(key,title)=>{const L=QB[key]||[];if(!L.length)return'';
- return `<div class="qbhead"><h3>🎯 ${title} (${L.length})</h3><span class="mk">💡 concept · 💻 code · 🧩 scenario · 🐞 debug</span></div>`+L.map(([t,q,a],i)=>{const ref=`M${+key.split('-')[0]+1}.${+key.split('-')[1]+1}.${i+1}`;const te=((window.QTE||{})[key]||[])[i];return `<div class="qa" data-qk="${key}"><span class="qt ${t}">${TY[t]}</span> <b><span class="qic">${ico(((window.REVIEW||{})[ref]||{}).i,18)}</span>Q${i+1}. ${fmt(q)}</b><details><summary>Show answer</summary>${fmt(a)}${te?`<p class="te" style="margin:6px 0 0"><b>తెలుగు:</b> ${esc(te)}</p>`:''}</details><button class="xbtn" data-lesson="${(window.QKEY2ID||{})[key]}:${i}">▶ Animated lesson + voice</button></div>`}).join('')};
+ return `<div class="qbhead"><h3>🎯 ${title} (${L.length})</h3><span class="mk">💡 concept · 💻 code · 🧩 scenario · 🐞 debug</span></div>`+L.map(([t,q,a],i)=>{const ref=`M${+key.split('-')[0]+1}.${+key.split('-')[1]+1}.${i+1}`;const te=((window.QTE||{})[key]||[])[i];return `<div class="qa" data-qk="${key}"><span class="qt ${t}">${TY[t]}</span> <b><span class="qic">${ico(((window.REVIEW||{})[ref]||{}).i,18)}</span>Q${i+1}. ${fmt(q)}</b><details><summary>Show answer</summary>${fmt(a)}${te?`<p class="te" style="margin:6px 0 0"><b>తెలుగు:</b> ${esc(te)}</p>`:''}</details><button class="xbtn" data-lesson="${(window.QKEY2ID||{})[key]}:${i}">▶ Animated lesson + voice</button> <button class="xbtn vbtn" data-video="qa-${ref.replace(/\./g,'-')}" data-vt="${esc(ref)} · ${esc(q.replace(/[`*]/g,''))}">🎬 Watch video</button></div>`}).join('')};
 const SCHEMA=`<div class="box b-blu"><b>🗄️ Practice database used in these questions</b><div class="tree">users       (id, name, email, city, created_at)
 orders      (id, user_id → users.id, amount, status, order_date)
 products    (id, name, price, stock)
@@ -826,6 +835,18 @@ $('#randSQL').addEventListener('click',()=>rand(['4-']));
 
 $('#doneT1').addEventListener('click',()=>{done['0-0']=true;store.set('done',done);const cb=document.querySelector('#toc input[data-id="0-0"]');if(cb)cb.checked=true;prog();toast('Topic 1 complete 🎉 — say "Next topic" in chat')});
 }
+</script>
+<div id="vmod" role="dialog" aria-modal="true" aria-label="Question video"><div class="vbox"><div class="vhd"><span id="vtitle"></span><button type="button" id="vclose" aria-label="Close video">✕</button></div><video id="vplay" controls playsinline preload="metadata"></video><p class="verr" id="verr">This video isn't available yet. Please try again a little later.</p></div></div>
+<script>
+(function(){const VB='https://alaniranjan.github.io/qa-master-notes/videos/';
+const m=document.getElementById('vmod'),v=document.getElementById('vplay'),er=document.getElementById('verr');
+function close(){m.classList.remove('on');try{v.pause()}catch(e){} v.removeAttribute('src');v.load();}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-video]');if(!b)return;e.preventDefault();e.stopPropagation();
+  document.getElementById('vtitle').textContent=b.dataset.vt||'Video';er.style.display='none';v.style.display='block';
+  v.src=VB+b.dataset.video+'.mp4';m.classList.add('on');const p=v.play();if(p&&p.catch)p.catch(()=>{});},true);
+v.addEventListener('error',()=>{er.style.display='block';v.style.display='none'});
+document.getElementById('vclose').onclick=close;m.addEventListener('click',e=>{if(e.target===m)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))close()});})();
 </script>
 <script src="lesson.js" defer></script>
 </body>
